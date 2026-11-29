@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2c1119">
+  <title>25 raisons de t’aimer</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="snow" aria-hidden="true">
+    <span>❄</span><span>✦</span><span>❄</span><span>♥</span><span>❄</span>
+    <span>✦</span><span>❄</span><span>♥</span><span>❄</span><span>✦</span>
+    <span>❄</span><span>♥</span>
+  </div>
+
+  <main class="page">
+    <header class="intro">
+      <p class="eyebrow">Un petit rendez-vous de décembre</p>
+      <h1>25 raisons de <span>t’aimer</span></h1>
+      <p class="subtitle">Pour Marie — une case par jour, jusqu’à Noël.</p>
+    </header>
+
+    <section class="calendar" aria-label="Calendrier de l’Avent">
+      <div class="calendar-tools">
+        <div class="progress" aria-live="polite">
+          <span id="progress-label">0 / 25 raisons dévoilées</span>
+          <span class="progress-track" aria-hidden="true"><span id="progress-fill"></span></span>
+        </div>
+      </div>
+      <p id="calendar-status" class="calendar-status" aria-live="polite"></p>
+      <div id="doors" class="doors"></div>
+    </section>
+
+    <footer>Fait avec amour <span aria-hidden="true">♥</span></footer>
+  </main>
+
+  <dialog id="reason-dialog" aria-labelledby="dialog-title">
+    <form method="dialog">
+      <button class="close-button" aria-label="Fermer">×</button>
+    </form>
+    <p id="dialog-day" class="dialog-day"></p>
+    <h2 id="dialog-title">Une raison de t’aimer</h2>
+    <p id="dialog-message" class="dialog-message" hidden></p>
+    <p id="countdown" class="countdown" role="timer" aria-live="off" hidden></p>
+    <iframe id="reason-frame" class="reason-frame" title="Raison du calendrier" hidden></iframe>
+    <form method="dialog">
+      <button class="dialog-close">Refermer avec le sourire</button>
+    </form>
+  </dialog>
+</body>
+</html>
