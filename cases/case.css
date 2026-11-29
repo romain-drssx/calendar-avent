@@ -12,23 +12,24 @@ body {
   display: grid;
   min-height: 190px;
   align-items: center;
-  padding: 12px;
+  padding: 10px;
 }
 
 .reason-content {
   display: grid;
   justify-items: center;
-  gap: 14px;
+  gap: 8px;
+  width: 100%;
 }
 
 p {
   margin: 0;
-  font-size: 1.08rem;
-  line-height: 1.65;
+  font-size: 1rem;
+  line-height: 1.4;
   text-align: center;
 }
 
-p.letter-list { line-height: 1.35; }
+p.letter-list { font-size: .94rem; line-height: 1.2; }
 p.letter-list strong { color: #e65373; }
 
 img {
@@ -38,3 +39,36 @@ img {
   border-radius: 12px;
   object-fit: contain;
 }
+
+.case-logo {
+  position: relative;
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  margin-bottom: 1px;
+  border: 1px solid rgba(241, 198, 109, .55);
+  border-radius: 50%;
+  background: radial-gradient(circle, #713342, #492832 72%);
+  box-shadow: 0 0 20px rgba(230, 83, 115, .26);
+  font-size: 1.55rem;
+}
+
+.case-logo::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  color: #f1c66d;
+  content: "✧";
+  font-size: .75rem;
+}
+
+.case-title {
+  margin: 0;
+  color: #f1c66d;
+  font-family: Georgia, serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  text-align: center;
+}
+

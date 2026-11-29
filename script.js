@@ -91,13 +91,29 @@ function openDoor(day) {
   }
 }
 
+function getDoorLabel(day, isUnlocked) {
+  if (day === 25) {
+    return isUnlocked ? "Joyeux Noël !" : "jour de Noël";
+  }
+  return isUnlocked ? "à découvrir" : "bientôt";
+}
+
+function getDoorAriaLabel(day, isUnlocked) {
+  if (day === 25) {
+    return isUnlocked
+      ? "Ouvrir la case spéciale de Noël, le 25 décembre"
+      : "Case spéciale de Noël, disponible le 25 décembre";
+  }
+  return isUnlocked ? `Ouvrir la raison du ${day} décembre` : `Case ${day}, bientôt disponible`;
+}
+
 for (let day = 1; day <= 25; day += 1) {
   const isUnlocked = day <= dailyProgress;
   const button = document.createElement("button");
-  button.className = `door ${isUnlocked ? "is-unlocked" : "is-locked"}${day === dailyProgress && isUnlocked ? " is-today" : ""}`;
+  button.className = `door ${isUnlocked ? "is-unlocked" : "is-locked"}${day === dailyProgress && isUnlocked ? " is-today" : ""}${day === 25 ? " is-christmas" : ""}`;
   button.type = "button";
-  button.setAttribute("aria-label", isUnlocked ? `Ouvrir la raison du ${day} décembre` : `Case ${day}, bientôt disponible`);
-  button.innerHTML = `<span class="door-number">${day}</span><span class="door-label">${isUnlocked ? "à découvrir" : "bientôt"}</span>`;
+  button.setAttribute("aria-label", getDoorAriaLabel(day, isUnlocked));
+  button.innerHTML = `<span class="door-number">${day}</span><span class="door-label">${getDoorLabel(day, isUnlocked)}</span>`;
   button.addEventListener("click", () => openDoor(day));
   doorsElement.append(button);
 }
@@ -113,8 +129,8 @@ function updateDoorAvailability() {
     button.classList.toggle("is-unlocked", isUnlocked);
     button.classList.toggle("is-locked", !isUnlocked);
     button.classList.toggle("is-today", !previewMode && day === dailyProgress);
-    button.setAttribute("aria-label", isUnlocked ? `Ouvrir la raison du ${day} décembre` : `Case ${day}, bientôt disponible`);
-    button.querySelector(".door-label").textContent = isUnlocked ? "à découvrir" : "bientôt";
+    button.setAttribute("aria-label", getDoorAriaLabel(day, isUnlocked));
+    button.querySelector(".door-label").textContent = getDoorLabel(day, isUnlocked);
   });
 }
 

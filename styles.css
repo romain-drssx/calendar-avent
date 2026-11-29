@@ -76,6 +76,7 @@ h1 span { color: var(--pink); }
   min-width: 190px;
   color: #d8b7c0;
   font-size: .82rem;
+  text-align: center;
 }
 
 .progress-track {
@@ -138,6 +139,39 @@ h1 span { color: var(--pink); }
 .door.is-today { border-color: var(--pink); }
 .door.is-locked { color: #bc8e9b; }
 .door.is-locked .door-label { color: #b98e99; }
+
+.door.is-christmas {
+  overflow: hidden;
+  border-color: #f1c66d;
+  background: linear-gradient(145deg, #713342, #51222f 70%);
+  color: #fff0c8;
+  box-shadow: inset 0 0 0 1px rgba(255, 222, 151, .2);
+  animation: christmas-glow 2.4s ease-in-out infinite alternate;
+}
+
+.door.is-christmas::before {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  color: #ffe09a;
+  content: "✦";
+  font-size: .9rem;
+}
+
+.door.is-christmas .door-number {
+  color: #ffe09a;
+  font-size: 2rem;
+}
+
+.door.is-christmas .door-label {
+  color: #ffe9b8;
+  font-weight: 700;
+}
+
+@keyframes christmas-glow {
+  from { box-shadow: inset 0 0 0 1px rgba(255, 222, 151, .2), 0 0 10px rgba(241, 198, 109, .18); }
+  to { box-shadow: inset 0 0 0 1px rgba(255, 222, 151, .48), 0 0 22px rgba(241, 198, 109, .4); }
+}
 
 .door-number {
   font-family: Georgia, serif;
@@ -245,7 +279,7 @@ dialog h2 {
 .reason-frame {
   display: block;
   width: 100%;
-  height: 200px;
+  height: 260px;
   margin: 14px 0 20px;
   border: 0;
 }
