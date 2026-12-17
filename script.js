@@ -44,6 +44,8 @@ function showDoorContent(day) {
     countdown.hidden = true;
     reasonFrame.hidden = false;
     reasonFrame.title = `Raison du ${day} décembre`;
+    reasonFrame.classList.toggle("reel-frame", day === 17);
+    reasonFrame.style.height = day === 17 ? "560px" : "";
     reasonFrame.src = `cases/${String(day).padStart(2, "0")}.html`;
   } else {
     reasonFrame.hidden = true;
